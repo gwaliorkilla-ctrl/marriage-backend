@@ -1,0 +1,17 @@
+package com.nic.repository;
+
+import com.nic.model.MarriageDocumentAttached;
+import com.nic.model.MarriageDocumentId;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public interface MarriageDocumentRepository extends JpaRepository<MarriageDocumentAttached, MarriageDocumentId> {
+
+    // Find all documents attached to a specific application
+    List<MarriageDocumentAttached> findByIdCompCdAndIdDateOfApplication(String compCd, LocalDate dateOfApplication);
+
+    // Delete documents when an application is updated/replaced
+    void deleteByIdCompCdAndIdDateOfApplication(String compCd, LocalDate dateOfApplication);
+}
