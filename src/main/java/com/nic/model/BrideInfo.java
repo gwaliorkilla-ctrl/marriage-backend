@@ -23,7 +23,7 @@ public class BrideInfo {
     @Column(name = "bride_occupation") private String occupation;
     @Column(name = "bride_pres_addr") private String presAddr;
     @Column(name = "bride_prmt_addr") private String prmtAddr;
-    @Column(name = "bride_status") private String status;
+    @Column(name = "bride_status") private String status; // nvarchar(50) in DB
     @Column(name = "bride_rel") private String rel;
     @Column(name = "bride_edu") private String edu;
     @Column(name = "bride_age_ason_appl") private Integer ageAsonAppl;
@@ -39,7 +39,7 @@ public class BrideInfo {
     @Column(name = "bride_affidavit_fname") private String affidavitFname;
     @Column(name = "bride_affidavit_dob") private LocalDate affidavitDob;
     @Column(name = "bride_affidavit_age") private Integer affidavitAge;
-    @Column(name = "bride_affidavit_religion") private String affidavitReligion;
+    @Column(name = "bride_affidavit_religion") private String affidavitReligion; // ntext in DB
     @Column(name = "bride_affidavit_cast") private String affidavitCast;
     @Column(name = "bride_affidavit_occupation") private String affidavitOccupation;
     @Column(name = "bride_affidavit_pres_addr") private String affidavitPresAddr;

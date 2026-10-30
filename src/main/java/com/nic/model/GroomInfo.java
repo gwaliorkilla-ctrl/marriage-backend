@@ -23,7 +23,7 @@ public class GroomInfo {
     @Column(name = "groom_nationality") private String nationality;
     @Column(name = "groom_pres_addr") private String presAddr;
     @Column(name = "groom_prmt_addr") private String prmtAddr;
-    @Column(name = "groom_status") private String status;
+    @Column(name = "groom_status") private Integer status; // smallint in DB
     @Column(name = "groom_rel") private String rel;
     @Column(name = "groom_edu") private String edu;
     @Column(name = "groom_age_ason_appl") private Integer ageAsonAppl;

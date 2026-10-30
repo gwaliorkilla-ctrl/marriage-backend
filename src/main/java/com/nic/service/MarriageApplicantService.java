@@ -26,17 +26,14 @@ public class MarriageApplicantService {
     @Transactional
     public MarriageApplicant saveApplicantWithDocuments(MarriageApplicantRequest request) {
         MarriageApplicant applicant = request.getApplicant();
-        
-        if (applicant.getId().getCompCode() == null || applicant.getId().getCompCode().trim().isEmpty()) {
-            String maxCompCode = repository.findMaxCompCodeByYear(applicant.getId().getDateOfApplication().getYear());
-            applicant.getId().setCompCode(generateNextCompCode(maxCompCode));
-        }
+        Integer maxCompCode = repository.findMaxCompCodeByYear(applicant.getId().getDateOfApplication().getYear());
+        applicant.getId().setCompCode(generateNextCompCode(maxCompCode));
 
         // Save the main applicant
         MarriageApplicant savedApplicant = repository.save(applicant);
 
         // Save the attached documents
-        String compCd = savedApplicant.getId().getCompCode();
+        Integer compCd = savedApplicant.getId().getCompCode();
         java.time.LocalDate appDate = savedApplicant.getId().getDateOfApplication();
         
         documentService.saveDocumentsForApplicant(
@@ -50,15 +47,15 @@ public class MarriageApplicantService {
         return savedApplicant;
     }
 
-    private String generateNextCompCode(String maxCompCode) {
-        if (maxCompCode == null || maxCompCode.trim().isEmpty()) {
-            return "1";
+    private Integer generateNextCompCode(Integer maxCompCode) {
+        if (maxCompCode == null || maxCompCode.toString().trim().isEmpty()) {
+            return 1;
         }
         try {
-            long nextVal = Long.parseLong(maxCompCode.trim()) + 1;
-            return String.valueOf(nextVal);
+            long nextVal = Long.parseLong(maxCompCode.toString().trim()) + 1;
+            return Math.toIntExact(nextVal);
         } catch (NumberFormatException e) {
-            return maxCompCode + "-1";
+            return Integer.parseInt(maxCompCode.toString().trim()) + 1;
         }
     }
 
@@ -67,7 +64,7 @@ public class MarriageApplicantService {
         return repository.findAll();
     }
 
-    public MarriageApplicantResponse getApplicantById(String applicantCode, String year) {
+    public MarriageApplicantResponse getApplicantById(Integer applicantCode, String year) {
         MarriageApplicantResponse response = new MarriageApplicantResponse();
         response.setApplicant(repository.findByCompCodeAndYear(applicantCode, Integer.parseInt(year))
                 .orElseThrow(() -> new RuntimeException("Applicant not found with code: " + applicantCode)));
@@ -81,7 +78,7 @@ public class MarriageApplicantService {
 
     // 3. DELETE (Including attached documents)
     @Transactional
-    public void deleteApplicant(String applicantCode, String year) {
+    public void deleteApplicant(Integer applicantCode, String year) {
         MarriageApplicantResponse response = getApplicantById(applicantCode, year);
         MarriageApplicant applicant = response.getApplicant();
 
@@ -93,7 +90,7 @@ public class MarriageApplicantService {
 
     // 4. FULL UPDATE (PUT)
     @Transactional
-    public MarriageApplicant updateApplicant(String applicantCode, String year, MarriageApplicantRequest request) {
+    public MarriageApplicant updateApplicant(Integer applicantCode, String year, MarriageApplicantRequest request) {
         MarriageApplicantResponse response = getApplicantById(applicantCode, year);
         MarriageApplicant applicant = response.getApplicant();
 
@@ -116,7 +113,7 @@ public class MarriageApplicantService {
 
     // 5. UPDATE SPECIFIC FIELD (PATCH) via Reflection
     @Transactional
-    public MarriageApplicant updateSpecificField(String applicantCode, String year, Map<String, Object> fields) {
+    public MarriageApplicant updateSpecificField(Integer applicantCode, String year, Map<String, Object> fields) {
         MarriageApplicantResponse response = getApplicantById(applicantCode, year);
         MarriageApplicant applicant = response.getApplicant();
 

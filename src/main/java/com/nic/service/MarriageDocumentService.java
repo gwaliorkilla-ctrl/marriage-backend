@@ -18,12 +18,12 @@ public class MarriageDocumentService {
         this.documentRepository = documentRepository;
     }
 
-    public List<MarriageDocumentAttached> getDocumentsForApplicant(String compCd, LocalDate dateOfApplication) {
+    public List<MarriageDocumentAttached> getDocumentsForApplicant(Integer compCd, LocalDate dateOfApplication) {
         return documentRepository.findByIdCompCdAndIdDateOfApplication(compCd, dateOfApplication);
     }
 
     @Transactional
-    public void saveDocumentsForApplicant(String compCd, LocalDate dateOfApplication, List<String> documentCodes, String certificateCd, String samCentreCd) {
+    public void saveDocumentsForApplicant(Integer compCd, LocalDate dateOfApplication, List<String> documentCodes, String certificateCd, String samCentreCd) {
         // Clear existing attachments for updates
         documentRepository.deleteByIdCompCdAndIdDateOfApplication(compCd, dateOfApplication);
 
@@ -38,7 +38,7 @@ public class MarriageDocumentService {
     }
 
     @Transactional
-    public void deleteDocumentsForApplicant(String compCd, LocalDate dateOfApplication) {
+    public void deleteDocumentsForApplicant(Integer compCd, LocalDate dateOfApplication) {
         documentRepository.deleteByIdCompCdAndIdDateOfApplication(compCd, dateOfApplication);
     }
 }

@@ -18,7 +18,7 @@ public interface MarriageApplicantRepository extends JpaRepository<MarriageAppli
 
     @Query("SELECT m FROM MarriageApplicant m WHERE m.id.compCode = :compCode AND FUNCTION('YEAR', m.id.dateOfApplication) = :year")
     Optional<MarriageApplicant> findByCompCodeAndYear(
-        @Param("compCode") String compCode, 
+        @Param("compCode") Integer compCode, 
         @Param("year") Integer year
     );
 
@@ -27,12 +27,12 @@ public interface MarriageApplicantRepository extends JpaRepository<MarriageAppli
     @Transactional
     @Query("DELETE FROM MarriageApplicant m WHERE m.id.compCode = :compCode AND FUNCTION('YEAR', m.id.dateOfApplication) = :year")
     int deleteByCompCodeAndYear(
-        @Param("compCode") String compCode, 
+        @Param("compCode") Integer compCode, 
         @Param("year") Integer year
     );
 
     @Query("SELECT MAX(m.id.compCode) FROM MarriageApplicant m WHERE FUNCTION('YEAR', m.id.dateOfApplication) = :year")
-    String findMaxCompCodeByYear(@Param("year") Integer year);
+    Integer findMaxCompCodeByYear(@Param("year") Integer year);
 
     @Query("SELECT m FROM MarriageApplicant m WHERE m.groom.name LIKE %:name% OR m.bride.name LIKE %:name%")
     List<MarriageApplicant> findByGroomOrBrideName(@Param("name") String name);

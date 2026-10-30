@@ -10,8 +10,8 @@ import java.util.List;
 public interface MarriageDocumentRepository extends JpaRepository<MarriageDocumentAttached, MarriageDocumentId> {
 
     // Find all documents attached to a specific application
-    List<MarriageDocumentAttached> findByIdCompCdAndIdDateOfApplication(String compCd, LocalDate dateOfApplication);
+    List<MarriageDocumentAttached> findByIdCompCdAndIdDateOfApplication(Integer compCd, LocalDate dateOfApplication);
 
     // Delete documents when an application is updated/replaced
-    void deleteByIdCompCdAndIdDateOfApplication(String compCd, LocalDate dateOfApplication);
+    void deleteByIdCompCdAndIdDateOfApplication(Integer compCd, LocalDate dateOfApplication);
 }

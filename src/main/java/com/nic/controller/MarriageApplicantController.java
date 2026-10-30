@@ -34,7 +34,7 @@ public class MarriageApplicantController {
 
     @GetMapping("/{applicantCode}")
     public ResponseEntity<MarriageApplicantResponse> getByApplicantCode(
-            @PathVariable String applicantCode, 
+            @PathVariable Integer applicantCode, 
             @RequestParam String year) {
         return ResponseEntity.ok(service.getApplicantById(applicantCode, year));
     }
@@ -47,7 +47,7 @@ public class MarriageApplicantController {
     // 3. FULL UPDATE (PUT) - Uses DTO to update applicant + attached documents
     @PutMapping("/{applicantCode}")
     public ResponseEntity<MarriageApplicant> updateApplicant(
-            @PathVariable String applicantCode, 
+            @PathVariable Integer applicantCode, 
             @RequestParam String year,
             @RequestBody MarriageApplicantRequest request) {
         return ResponseEntity.ok(service.updateApplicant(applicantCode, year, request));
@@ -56,7 +56,7 @@ public class MarriageApplicantController {
     // 4. UPDATE SPECIFIC FIELD (PATCH)
     @PatchMapping("/{applicantCode}")
     public ResponseEntity<MarriageApplicant> updateSpecificField(
-            @PathVariable String applicantCode, 
+            @PathVariable Integer applicantCode, 
             @RequestParam String year,
             @RequestBody Map<String, Object> fields) {
         return ResponseEntity.ok(service.updateSpecificField(applicantCode, year, fields));
@@ -65,7 +65,7 @@ public class MarriageApplicantController {
     // 5. DELETE (DELETE)
     @DeleteMapping("/{applicantCode}")
     public ResponseEntity<Void> deleteApplicant(
-            @PathVariable String applicantCode, 
+            @PathVariable Integer applicantCode, 
             @RequestParam String year) {
         service.deleteApplicant(applicantCode, year);
         return ResponseEntity.noContent().build();

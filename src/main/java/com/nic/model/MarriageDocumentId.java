@@ -15,7 +15,7 @@ import java.time.LocalDate;
 public class MarriageDocumentId implements Serializable {
 
     @Column(name = "comp_cd")
-    private String compCd;
+    private Integer compCd;
 
     @Column(name = "date_of_application")
     private LocalDate dateOfApplication;
