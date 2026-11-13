@@ -8,6 +8,7 @@ import java.util.List;
 public class MarriageApplicantRequest {
     private MarriageApplicant applicant;
     private List<String> documentCodes;
+    private List<String> missingDocumentCodes;
     private String certificateCd;
     private String samCentreCd;
 }

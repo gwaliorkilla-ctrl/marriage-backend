@@ -2,16 +2,21 @@ package com.nic.service;
 
 import com.nic.dto.MarriageApplicantRequest;
 import com.nic.dto.MarriageApplicantResponse;
+import com.nic.model.BrideInfo;
+import com.nic.model.GroomInfo;
 import com.nic.model.MarriageApplicant;
-import com.nic.model.MarriageDocumentAttached;
 import com.nic.repository.MarriageApplicantRepository;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
@@ -21,6 +26,7 @@ public class MarriageApplicantService {
 
     private final MarriageApplicantRepository repository;
     private final MarriageDocumentService documentService; // Injected for handling attachments
+    private final MarriageDocumentMissingService documentMissingService;
 
     // 1. ADD / CREATE (With Attached Documents)
     @Transactional
@@ -28,7 +34,18 @@ public class MarriageApplicantService {
         MarriageApplicant applicant = request.getApplicant();
         Integer maxCompCode = repository.findMaxCompCodeByYear(applicant.getId().getDateOfApplication().getYear());
         applicant.getId().setCompCode(generateNextCompCode(maxCompCode));
+        String currentUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+        applicant.setMuser(currentUsername);
+        applicant.setMdate(LocalDate.now());
+        applicant.setMtime(LocalTime.now());
+        BrideInfo bride = applicant.getBride();
+        bride.setStatus("1");
+        bride.setSdoRepDt(LocalDate.now());
+        applicant.setBride(bride);
 
+        GroomInfo groom = applicant.getGroom();
+        groom.setStatus(1);
+        groom.setSdoRepDt(LocalDate.now());
         // Save the main applicant
         MarriageApplicant savedApplicant = repository.save(applicant);
 
@@ -43,7 +60,13 @@ public class MarriageApplicantService {
                 request.getCertificateCd(), 
                 request.getSamCentreCd()
         );
-
+        documentMissingService.saveDocumentsForApplicant(
+                compCd, 
+                appDate, 
+                request.getMissingDocumentCodes(), 
+                request.getCertificateCd(), 
+                request.getSamCentreCd()
+        );
         return savedApplicant;
     }
 
@@ -69,6 +92,7 @@ public class MarriageApplicantService {
         response.setApplicant(repository.findByCompCodeAndYear(applicantCode, Integer.parseInt(year))
                 .orElseThrow(() -> new RuntimeException("Applicant not found with code: " + applicantCode)));
         response.setDocumentCodes(documentService.getDocumentsForApplicant(applicantCode, response.getApplicant().getId().getDateOfApplication()));
+        response.setMissingDocumentCodes(documentMissingService.getDocumentsForApplicant(applicantCode, response.getApplicant().getId().getDateOfApplication()));
         return response;
     }
 
@@ -84,7 +108,7 @@ public class MarriageApplicantService {
 
         // Remove associated documents first to maintain integrity
         documentService.deleteDocumentsForApplicant(applicantCode, applicant.getId().getDateOfApplication());
-        
+        documentMissingService.deleteDocumentsForApplicant(applicantCode, applicant.getId().getDateOfApplication());
         repository.deleteByCompCodeAndYear(applicantCode, Integer.parseInt(year));
     }
 
@@ -107,7 +131,15 @@ public class MarriageApplicantService {
                     request.getSamCentreCd()
             );
         }
-
+        if (request.getMissingDocumentCodes() != null) {
+            documentMissingService.saveDocumentsForApplicant(
+                    applicantCode, 
+                    applicant.getId().getDateOfApplication(), 
+                    request.getMissingDocumentCodes(), 
+                    request.getCertificateCd(), 
+                    request.getSamCentreCd()
+            );
+        }
         return updatedApplicant;
     }
 

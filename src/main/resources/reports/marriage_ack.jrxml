@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" 
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" 
+              name="Acknowledgement_Slip_Hindu_Marriage_Registration" 
+              pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" 
+              uuid="12345678-1234-1234-1234-123456789012">
+
+    <!-- Report Parameters (Passed directly from Controller/Service) -->
+    <parameter name="comp_cd" class="java.lang.String"/>
+    <parameter name="date_of_application" class="java.util.Date"/>
+    <parameter name="sam_centre_cd" class="java.lang.String"/>
+    <parameter name="certificate_cd" class="java.lang.String"/>
+    <parameter name="groom_name" class="java.lang.String"/>
+    <parameter name="groom_fname" class="java.lang.String"/>
+    <parameter name="bride_name" class="java.lang.String"/>
+    <parameter name="bride_fname" class="java.lang.String"/>
+    <parameter name="due_date" class="java.util.Date"/>
+    <parameter name="Officer_name" class="java.lang.String"/>
+
+    <!-- Fields mapped to JRBeanCollectionDataSource (Attached Documents List) -->
+    <field name="documentCd" class="java.lang.String"/>
+    <field name="documentDesc" class="java.lang.String"/>
+
+    <!-- Dynamic Name Expressions (Replicating Crystal Reports formulas) -->
+    <variable name="GroomFullName" class="java.lang.String">
+        <variableExpression>
+            <![CDATA[$P{groom_fname} != null && !$P{groom_fname}.trim().isEmpty() ? $P{groom_name} + " S/O " + $P{groom_fname} : $P{groom_name}]]>
+        </variableExpression>
+    </variable>
+
+    <variable name="BrideFullName" class="java.lang.String">
+        <variableExpression>
+            <![CDATA[$P{bride_fname} != null && !$P{bride_fname}.trim().isEmpty() ? $P{bride_name} + " D/O " + $P{bride_fname} : $P{bride_name}]]>
+        </variableExpression>
+    </variable>
+
+    <background>
+        <band splitType="Stretch"/>
+    </background>
+
+    <!-- Header Section -->
+    <title>
+        <band height="65" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="24" uuid="b2345678-1234-1234-1234-123456789012"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <text><![CDATA[APPLICATION FOR HINDU MARRIAGE REGISTRATION]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="32" width="555" height="20" uuid="c3456789-1234-1234-1234-123456789012"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="12" isBold="true" isUnderline="true"/>
+                </textElement>
+                <text><![CDATA[ACKNOWLEDGEMENT SLIP]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- Page Header (Applicant Information Details) -->
+    <pageHeader>
+        <band height="145" splitType="Stretch">
+            <line>
+                <reportElement x="0" y="0" width="555" height="1" uuid="d456789a-1234-1234-1234-123456789012"/>
+            </line>
+
+            <!-- Application Code -->
+            <staticText>
+                <reportElement x="10" y="10" width="130" height="20" uuid="e56789ab-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Application No / Code:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="10" width="130" height="20" uuid="f6789abc-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{comp_cd}]]></textFieldExpression>
+            </textField>
+
+            <!-- Application Date -->
+            <staticText>
+                <reportElement x="290" y="10" width="110" height="20" uuid="a789abcd-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Application Date:]]></text>
+            </staticText>
+            <textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+                <reportElement x="405" y="10" width="140" height="20" uuid="b89abcde-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{date_of_application}]]></textFieldExpression>
+            </textField>
+
+            <!-- Groom Name -->
+            <staticText>
+                <reportElement x="10" y="35" width="130" height="20" uuid="c9abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Groom Name:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="35" width="400" height="20" uuid="d0abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$V{GroomFullName}]]></textFieldExpression>
+            </textField>
+
+            <!-- Bride Name -->
+            <staticText>
+                <reportElement x="10" y="60" width="130" height="20" uuid="e1abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Bride Name:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="60" width="400" height="20" uuid="f2abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$V{BrideFullName}]]></textFieldExpression>
+            </textField>
+
+            <!-- Due Date -->
+            <staticText>
+                <reportElement x="10" y="85" width="130" height="20" uuid="a3abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Target Due Date:]]></text>
+            </staticText>
+            <textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+                <reportElement x="145" y="85" width="130" height="20" uuid="b4abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{due_date}]]></textFieldExpression>
+            </textField>
+
+            <!-- Marked Officer -->
+            <staticText>
+                <reportElement x="290" y="85" width="110" height="20" uuid="c5abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Marked Officer:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="405" y="85" width="140" height="20" uuid="d6abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{Officer_name}]]></textFieldExpression>
+            </textField>
+
+            <!-- Centre Code & Certificate Code -->
+            <staticText>
+                <reportElement x="10" y="110" width="130" height="20" uuid="e6abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Centre Code / Cert:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="145" y="110" width="400" height="20" uuid="f7abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{sam_centre_cd} + " / " + $P{certificate_cd}]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="138" width="555" height="1" uuid="e7abcdef-1234-1234-1234-123456789012"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <!-- Column Header for Attached Documents -->
+    <columnHeader>
+        <band height="25" splitType="Stretch">
+            <staticText>
+                <reportElement x="10" y="2" width="70" height="20" uuid="f8abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Doc Code]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="90" y="2" width="455" height="20" uuid="a9abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Attached Document Description]]></text>
+            </staticText>
+            <line>
+                <reportElement x="0" y="24" width="555" height="1" uuid="b0abcdef-1234-1234-1234-123456789012"/>
+            </line>
+        </band>
+    </columnHeader>
+
+    <!-- Detail Band (Repeats for each attached document item in the JRBeanCollectionDataSource) -->
+    <detail>
+        <band height="22" splitType="Stretch">
+            <textField isBlankWhenNull="true">
+                <reportElement x="10" y="1" width="70" height="18" uuid="c1abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{documentCd}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="90" y="1" width="455" height="18" uuid="d2abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{documentDesc}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- Footer -->
+    <pageFooter>
+        <band height="40" splitType="Stretch">
+            <line>
+                <reportElement x="0" y="5" width="555" height="1" uuid="e3abcdef-1234-1234-1234-123456789012"/>
+            </line>
+            <textField>
+                <reportElement x="350" y="15" width="150" height="20" uuid="f4abcdef-1234-1234-1234-123456789012"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of "]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="500" y="15" width="50" height="20" uuid="a5abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="10" y="15" width="200" height="20" uuid="b6abcdef-1234-1234-1234-123456789012"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isItalic="true"/>
+                </textElement>
+                <text><![CDATA[Generated via Samadhan System]]></text>
+            </staticText>
+        </band>
+    </pageFooter>
+
+</jasperReport>
