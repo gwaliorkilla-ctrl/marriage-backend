@@ -46,7 +46,7 @@ public class MarriageApplicantService {
         GroomInfo groom = applicant.getGroom();
         groom.setStatus(1);
         groom.setSdoRepDt(LocalDate.now());
-        // Save the main applicant
+
         MarriageApplicant savedApplicant = repository.save(applicant);
 
         // Save the attached documents
