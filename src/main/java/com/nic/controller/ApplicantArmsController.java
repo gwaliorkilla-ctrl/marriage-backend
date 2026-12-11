@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -38,6 +39,18 @@ public class ApplicantArmsController {
     @GetMapping("/search")
     public List<ApplicantArms> searchByName(@RequestParam String name) {
         return service.searchByName(name);
+    }
+
+    @GetMapping("/filter")
+    public List<ApplicantArms> filterApplicants(
+            @RequestParam(required = false) Integer compCode,
+            @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) LocalDate applicationDate,
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String fatherName,
+            @RequestParam(required = false) String address,
+            @RequestParam(required = false) String fileNo) {
+        return service.filterApplicants(compCode, year, applicationDate, name, fatherName, address, fileNo);
     }
 
     @PutMapping("/{applicantCode}")

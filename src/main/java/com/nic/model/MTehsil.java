@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "Tehsil")
+@Table(name = "m_tehsil")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

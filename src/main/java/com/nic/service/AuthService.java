@@ -75,7 +75,7 @@ public class AuthService {
         Tbllogin user = loginRepository.findById(username)
                 .orElseThrow(() -> new RuntimeException("User not found with username: " + username));
 
-        if (userDetails.getPass() != null) {
+        if (userDetails.getPass() != null && !userDetails.getPass().isBlank()) {
             user.setPass(userDetails.getPass());
         }
         user.setMuser(userDetails.getMuser());

@@ -30,6 +30,9 @@ public class ApplicantArmsService {
         if (applicant.getId().getDateOfApplication() == null) {
             applicant.getId().setDateOfApplication(LocalDate.now());
         }
+        if (applicant.getCertificateCode() == null) {
+            applicant.setCertificateCode(1);
+        }
 
         Integer maxCompCode = repository.findMaxCompCodeByYear(
                 applicant.getId().getDateOfApplication().getYear()
@@ -65,6 +68,29 @@ public class ApplicantArmsService {
 
     public List<ApplicantArms> searchByName(String name) {
         return repository.findByApplicantOrFatherName(name);
+    }
+
+    public List<ApplicantArms> filterApplicants(
+            Integer compCode,
+            Integer year,
+            LocalDate applicationDate,
+            String name,
+            String fatherName,
+            String address,
+            String fileNo) {
+        return repository.filterApplicants(
+                compCode,
+                year,
+                applicationDate,
+                normalizeBlank(name),
+                normalizeBlank(fatherName),
+                normalizeBlank(address),
+                normalizeBlank(fileNo)
+        );
+    }
+
+    private String normalizeBlank(String value) {
+        return (value == null || value.trim().isEmpty()) ? null : value.trim();
     }
 
     @Transactional
